@@ -1,0 +1,18 @@
+defaults:
+  - model: train
+  - metrics: empty
+  - datasets: ruslan_infer
+  - dataloader: inference
+  - _self_
+
+inferencer:
+  device_tensors: []
+  device: auto
+  save_path: "tts_inference"
+  seed: 1
+  from_pretrained: "saved/model_best.pth"
+
+analysis:
+  enabled: false
+  sr: 22050
+  mel_config: null

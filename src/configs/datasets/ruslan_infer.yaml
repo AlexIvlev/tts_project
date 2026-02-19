@@ -1,0 +1,7 @@
+# RUSLAN inference: run synthesize.py on RUSLAN (e.g. val split)
+# Override: datasets.inference.data_dir='' inferencer.from_pretrained='' inferencer.save_path=''
+inference:
+  _target_: src.datasets.CustomDirDataset
+  data_dir: "data/datasets/ruslan"
+  part: "inference"
+  segment_size: null

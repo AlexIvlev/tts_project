@@ -1,0 +1,49 @@
+# Training config for RUSLAN
+defaults:
+  - model: train
+  - writer: wandb
+  - metrics: tts_metrics
+  - datasets: ruslan
+  - dataloader: train
+  - _self_
+
+g_optimizer:
+  _target_: torch.optim.AdamW
+  lr: 2e-4
+  betas: [0.8, 0.99]
+  weight_decay: 0.01
+
+d_optimizer:
+  _target_: torch.optim.AdamW
+  lr: 2e-4
+  betas: [0.8, 0.99]
+  weight_decay: 0.01
+
+g_loss:
+  _target_: src.loss.GeneratorLoss
+d_loss:
+  _target_: src.loss.DiscriminatorLoss
+
+g_scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  gamma: 0.999
+  step_size: ${trainer.epoch_len}
+d_scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  gamma: 0.999
+  step_size: ${trainer.epoch_len}
+
+trainer:
+  log_step: 50
+  n_epochs: 150
+  epoch_len: 700
+  device_tensors: ["audio"]
+  resume_from: null
+  from_pretrained: null
+  device: auto
+  override: False
+  monitor: "off"
+  save_period: 5
+  early_stop: 150
+  save_dir: "saved"
+  seed: 1

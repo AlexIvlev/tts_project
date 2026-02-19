@@ -1,0 +1,12 @@
+# RUSLAN dataset: train/val from a directory with audio/ and transcriptions/
+# Override data_dir when training: datasets.train.data_dir='' datasets.val.data_dir=''
+train:
+  _target_: src.datasets.CustomDirDataset
+  data_dir: "data/datasets/ruslan"
+  part: "train"
+  segment_size: 8192
+val:
+  _target_: src.datasets.CustomDirDataset
+  data_dir: "data/datasets/ruslan"
+  part: "val"
+  segment_size: 8192

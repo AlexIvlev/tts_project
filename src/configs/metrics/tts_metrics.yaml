@@ -1,0 +1,8 @@
+device: "auto"
+train:
+  - _target_: src.metrics.L1
+    name: "train_L1"
+
+inference:
+  - _target_: src.metrics.L1
+    name: "val_L1"
